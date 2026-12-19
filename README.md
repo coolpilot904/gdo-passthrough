@@ -107,4 +107,4 @@ The doors here are also opened by voice through a small MCP server in front of t
 - [ratgdo](https://github.com/ratgdo/esphome-ratgdo) by Paul Wieland and contributors: the firmware (GPL-2.0, fetched at build time, not included here) and the reverse engineering that makes any of this possible. If you want a finished board, buy one from them.
 - [Kaldek/rat-ratgdo](https://github.com/Kaldek/rat-ratgdo) (MIT): the open schematic the transmit and receive stages follow. This board adds the zener clamps, pull-downs and pass-through terminals.
 
-Designed by Andrew Sottile. Released under the [MIT licence](LICENSE).
+Designed by Andrew Sottile. Released under the [MIT licence](LICENSE), which here covers the hardware design files, scripts, firmware configuration and documentation.
