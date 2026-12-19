@@ -1,0 +1,8 @@
+# Right garage door. Everything but the name comes from garage-door.yaml.
+# Update it over Wi-Fi with:  esphome run right-door.yaml
+substitutions:
+  door_name: "garage-right-door"
+  friendly_name: "Right Door"
+
+packages:
+  door: !include garage-door.yaml

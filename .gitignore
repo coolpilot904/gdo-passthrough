@@ -1,0 +1,8 @@
+# never publish real secrets or build output
+firmware/secrets.yaml
+.esphome/
+*.kicad_prl
+*-backups/
+fp-info-cache
+__pycache__/
+.DS_Store

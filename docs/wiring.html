@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage board wiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#e9eaec);--mut:light-dark(#55585e,#a3a6ac);--rule:light-dark(#c9cbcf,#2c2e32);--acc:#ff4f00;--panel:light-dark(#f7f7f8,#1c1e21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 14px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:clamp(17px,2vw,20px);max-width:62ch}
+.meta{color:var(--mut);font-size:14px;margin-top:10px}
+code{font-family:inherit;font-weight:700;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+figure{margin:20px 0 0}
+figure svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+figcaption{color:var(--mut);font-size:14px;margin-top:10px;max-width:80ch}
+.trap{background:var(--acc);color:#111214}
+.trap p{font-size:clamp(18px,2.2vw,22px);font-weight:500;margin:0;max-width:none}
+.trap b{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px)}
+ol{margin:0;padding-left:1.3em}
+ol li{margin:0 0 12px;padding-left:4px;max-width:68ch}
+ol li::marker{font-weight:700;color:var(--mut)}
+ul{margin:0;padding-left:1.2em}
+ul li{margin:0 0 10px;max-width:68ch}
+.need{background:var(--panel);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:15px}
+.facts{border-top:1px solid var(--rule)}
+.facts .grid{gap:24px}
+.facts h3{font-size:17px;margin:0 0 6px}
+.facts p{font-size:15px;color:var(--mut)}
+svg text{font-family:Geist,system-ui,sans-serif}
+.l{fill:currentColor;font-size:15px}
+.s{font-size:13px}
+.b{font-weight:700}
+.dim{fill:var(--mut)}
+.silk{fill:#f1f2ee;font-size:13px;font-weight:700}
+.wo{fill:none;stroke:#6b6e74;stroke-width:11;stroke-linecap:round}
+.wc{fill:none;stroke-width:7;stroke-linecap:round}
+.r{stroke:#d62828}.w{stroke:#f7f7f4}.k{stroke:#18191b}
+.stripe{fill:none;stroke:#d62828;stroke-width:3;stroke-dasharray:8 8}
+.hole{fill:var(--bg);stroke:#c9ccd1;stroke-width:3}
+.acc{stroke:var(--acc)}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Garage board wiring</h1>
+<p class="lead">Every wire comes off the opener and lands on the board's bottom terminals. Three new jumpers then run from <code>TO OPENER</code> back to the opener's Black, White and Red holes.</p>
+<p class="meta">Carrier v2.2 · LiftMaster Security+ 2.0 · wire colours as found on the author's openers. Yours may differ: follow which opener terminal each wire came out of, not its colour.</p>
+
+<figure>
+<div class="scroll">
+<svg viewBox="0 72 1000 560" role="img" aria-label="Top view of the carrier board. The wall button's white-with-red-stripe wire goes on WALL BTN RED and its plain white on WALL BTN WHT. Each safety eye's black wire goes on SENSOR BLK and its red wire on SENSOR WHT. Three new jumpers run from TO OPENER BLK, WHT and RED to the opener's Black, White and Red holes; the two Green holes stay empty. USB power plugs into the dev board on the left.">
+<defs>
+<pattern id="pt" x="222.4" y="140.6" width="15.24" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d8b24a"/></pattern>
+<pattern id="pb" x="222.4" y="293" width="15.24" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d8b24a"/></pattern>
+</defs>
+
+<!-- USB power -->
+<path d="M178 220 H44" fill="none" stroke="#55585e" stroke-width="8" stroke-linecap="round"/>
+<rect x="24" y="208" width="22" height="24" rx="4" fill="#8b8e94"/>
+<text class="l b" x="24" y="194">USB power</text>
+<text class="l s dim" x="24" y="256">plug-in supply</text>
+
+<!-- carrier board -->
+<rect x="190" y="80" width="480" height="348" rx="12" fill="#1d5a3a"/>
+<circle class="hole" cx="214" cy="104" r="10"/><circle class="hole" cx="646" cy="104" r="10"/>
+<circle class="hole" cx="214" cy="404" r="10"/><circle class="hole" cx="646" cy="404" r="10"/>
+<text class="silk" x="560" y="114" text-anchor="middle">Carrier v2.2</text>
+
+<!-- dev board -->
+<rect x="189" y="135" width="308" height="170" rx="7" fill="#1e2b45"/>
+<rect x="222.4" y="140.6" width="219.4" height="6" fill="url(#pt)"/>
+<rect x="222.4" y="293" width="219.4" height="6" fill="url(#pb)"/>
+<rect x="344" y="166" width="152" height="108" rx="3" fill="#2a3a58"/>
+<rect x="350" y="172" width="104" height="96" rx="3" fill="#c7cad0" stroke="#9a9da3"/>
+<text x="402" y="226" text-anchor="middle" fill="#3a3d42" font-size="15" font-weight="700">ESP32</text>
+<path d="M466 180 H488 V192 H470 V204 H488 V216 H470 V228 H488 V240 H470 V252 H488 V262" fill="none" stroke="#d8b24a" stroke-width="3"/>
+<rect x="178" y="209" width="26" height="22" rx="3" fill="#c9ccd1" stroke="#8b8e94"/>
+<rect x="181" y="216" width="20" height="8" rx="1" fill="#3a3d42"/>
+<text x="272" y="212" text-anchor="middle" fill="#e9eaec" font-size="14" font-weight="700">ESP32 dev board</text>
+<text x="272" y="232" text-anchor="middle" fill="#b8bcc4" font-size="13">USB this end</text>
+
+<!-- TO OPENER terminal (J2), openings face right -->
+<text class="silk" x="662" y="199" text-anchor="end">TO OPENER</text>
+<rect x="603" y="208" width="67" height="91" rx="4" fill="#4fae7b" stroke="#1b4d33" stroke-width="2"/>
+<g fill="#c9ccd1" stroke="#6b6e74" stroke-width="1.5">
+<circle cx="628" cy="223" r="10"/><circle cx="628" cy="253.5" r="10"/><circle cx="628" cy="284" r="10"/>
+</g>
+<g stroke="#55585e" stroke-width="2.5">
+<path d="M622 217 L634 229"/><path d="M622 247.5 L634 259.5"/><path d="M622 278 L634 290"/>
+</g>
+<g fill="#1b2a22"><rect x="656" y="215" width="14" height="16"/><rect x="656" y="245.5" width="14" height="16"/><rect x="656" y="276" width="14" height="16"/></g>
+<text class="silk" x="592" y="228" text-anchor="end">BLK</text>
+<text class="silk" x="592" y="258.5" text-anchor="end">WHT</text>
+<text class="silk" x="592" y="289" text-anchor="end">RED</text>
+
+<!-- bottom terminals (J3 J4 J5), openings face down -->
+<text class="silk" x="298" y="330" text-anchor="middle">WALL BTN</text>
+<text class="silk" x="418" y="330" text-anchor="middle">SENSOR 1</text>
+<text class="silk" x="538" y="330" text-anchor="middle">SENSOR 2</text>
+<text class="silk" x="283" y="351" text-anchor="middle">RED</text><text class="silk" x="313.5" y="351" text-anchor="middle">WHT</text>
+<text class="silk" x="403" y="351" text-anchor="middle">BLK</text><text class="silk" x="433.5" y="351" text-anchor="middle">WHT</text>
+<text class="silk" x="523" y="351" text-anchor="middle">BLK</text><text class="silk" x="553.5" y="351" text-anchor="middle">WHT</text>
+<g fill="#4fae7b" stroke="#1b4d33" stroke-width="2">
+<rect x="268" y="359" width="61" height="69" rx="4"/><rect x="388" y="359" width="61" height="69" rx="4"/><rect x="508" y="359" width="61" height="69" rx="4"/>
+</g>
+<g fill="#c9ccd1" stroke="#6b6e74" stroke-width="1.5">
+<circle cx="283" cy="382" r="10"/><circle cx="313.5" cy="382" r="10"/><circle cx="403" cy="382" r="10"/><circle cx="433.5" cy="382" r="10"/><circle cx="523" cy="382" r="10"/><circle cx="553.5" cy="382" r="10"/>
+</g>
+<g stroke="#55585e" stroke-width="2.5">
+<path d="M277 376 L289 388"/><path d="M307.5 376 L319.5 388"/><path d="M397 376 L409 388"/><path d="M427.5 376 L439.5 388"/><path d="M517 376 L529 388"/><path d="M547.5 376 L559.5 388"/>
+</g>
+<g fill="#1b2a22"><rect x="275" y="414" width="16" height="14"/><rect x="305.5" y="414" width="16" height="14"/><rect x="395" y="414" width="16" height="14"/><rect x="425.5" y="414" width="16" height="14"/><rect x="515" y="414" width="16" height="14"/><rect x="545.5" y="414" width="16" height="14"/></g>
+
+<!-- existing wires, moved from the opener onto the board -->
+<path class="wo" d="M283 428 V522"/><path class="wc w" d="M283 428 V522"/><path class="stripe" d="M283 430 V520"/>
+<path class="wo" d="M313.5 428 V522"/><path class="wc w" d="M313.5 428 V522"/>
+<path class="wo" d="M403 428 V522"/><path class="wc k" d="M403 428 V522"/>
+<path class="wo" d="M433.5 428 V522"/><path class="wc r" d="M433.5 428 V522"/>
+<path class="wo" d="M523 428 V522"/><path class="wc k" d="M523 428 V522"/>
+<path class="wo" d="M553.5 428 V522"/><path class="wc r" d="M553.5 428 V522"/>
+<g fill="#8b8e94"><rect x="262" y="512" width="72" height="72" rx="12"/><rect x="382" y="512" width="72" height="72" rx="12"/><rect x="502" y="512" width="72" height="72" rx="12"/></g>
+<text class="l b" x="298" y="612" text-anchor="middle">To wall button</text>
+<text class="l b" x="418" y="612" text-anchor="middle">To eye 1</text>
+<text class="l b" x="538" y="612" text-anchor="middle">To eye 2</text>
+
+<!-- wire colour tags: left wires tagged on the left, right wires on the right -->
+<rect x="129" y="442" width="142" height="26" rx="13" fill="#fff" stroke="#d62828" stroke-width="2"/>
+<text x="200" y="460" text-anchor="middle" fill="#111214" font-size="13" font-weight="500">white, red stripe</text>
+<rect x="325.5" y="477" width="56" height="26" rx="13" fill="#fff" stroke="#8b8e94" stroke-width="1.5"/>
+<text x="353.5" y="495" text-anchor="middle" fill="#111214" font-size="13" font-weight="500">white</text>
+<rect x="335" y="442" width="56" height="26" rx="13" fill="#18191b" stroke="#8b8e94" stroke-width="1.5"/>
+<text x="363" y="460" text-anchor="middle" fill="#f1f2ee" font-size="13" font-weight="500">black</text>
+<rect x="455" y="442" width="56" height="26" rx="13" fill="#18191b" stroke="#8b8e94" stroke-width="1.5"/>
+<text x="483" y="460" text-anchor="middle" fill="#f1f2ee" font-size="13" font-weight="500">black</text>
+<rect class="acc" x="441.5" y="473" width="50" height="34" rx="17" fill="none" stroke-width="3"/>
+<rect x="445.5" y="477" width="42" height="26" rx="13" fill="#d62828"/>
+<text x="466.5" y="495" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">red</text>
+<rect class="acc" x="561.5" y="473" width="50" height="34" rx="17" fill="none" stroke-width="3"/>
+<rect x="565.5" y="477" width="42" height="26" rx="13" fill="#d62828"/>
+<text x="586.5" y="495" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">red</text>
+
+<!-- the trap -->
+<path class="acc" d="M612 490 H690" fill="none" stroke-width="2.5"/>
+<circle cx="694" cy="490" r="4" fill="var(--acc)"/>
+<text class="l b" x="706" y="484" font-size="16">On both eyes, red is ground,</text>
+<text class="l" x="706" y="506">so it goes on WHT, not RED</text>
+
+<!-- new jumpers to the opener -->
+<path class="wo" d="M670 223 H802"/><path class="wc k" d="M670 223 H802"/>
+<path class="wo" d="M670 253.5 H802"/><path class="wc w" d="M670 253.5 H802"/>
+<path class="wo" d="M670 284 H802"/><path class="wc r" d="M670 284 H802"/>
+<text class="l b" x="728" y="186" text-anchor="middle">3 new</text>
+<text class="l b" x="728" y="205" text-anchor="middle">jumpers</text>
+
+<!-- opener terminals -->
+<text class="l b" x="780" y="128">Opener terminals</text>
+<rect x="780" y="140" width="194" height="166" rx="10" fill="#cfd2d6" stroke="#8b8e94"/>
+<g opacity=".5"><rect x="792" y="151" width="22" height="22" rx="3" fill="#2e9e57"/><rect x="792" y="181.5" width="22" height="22" rx="3" fill="#2e9e57"/></g>
+<rect x="792" y="212" width="22" height="22" rx="3" fill="#18191b"/>
+<rect x="792" y="242.5" width="22" height="22" rx="3" fill="#fafafa" stroke="#8b8e94"/>
+<rect x="792" y="273" width="22" height="22" rx="3" fill="#d62828"/>
+<text x="826" y="167" fill="#55585e" font-size="13">Green, leave empty</text>
+<text x="826" y="197.5" fill="#55585e" font-size="13">Green, leave empty</text>
+<text x="826" y="228" fill="#111214" font-size="15" font-weight="700">Black</text>
+<text x="826" y="258.5" fill="#111214" font-size="15" font-weight="700">White</text>
+<text x="826" y="289" fill="#111214" font-size="15" font-weight="700">Red</text>
+</svg>
+</div>
+<figcaption>Top view of the carrier at true scale, with the wire colours found on the author's openers. The opener's holes are drawn by colour, not by where they sit on your opener: go by the colour of each hole.</figcaption>
+</figure>
+</div>
+</header>
+
+<section class="band trap">
+<div class="wrap">
+<p><b>The one trap:</b> on these openers the safety eyes' red wire is the ground. It goes on a <b>WHT</b> terminal. Only the wall button's striped wire goes on <b>RED</b>. If your cables are coloured differently, match the terminal each wire came from.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap grid">
+<div>
+<h2>Install it in this order</h2>
+<p class="need"><b>You need:</b> three short pieces of 18 to 22 AWG solid wire (black, white and red if you have them), a small flat screwdriver and a wire stripper.</p>
+<ol>
+<li><b>Unplug the opener</b> from its outlet, then take a photo of its terminals as they are now.</li>
+<li><b>Mount the board</b> where the wires reach, with the dev board seated and its USB end at the <code>&lt;&lt; USB THIS END</code> mark.</li>
+<li><b>Wall button:</b> pull the white wire with the red stripe out of the Red hole and put it on <code>WALL BTN RED</code>. Pull the plain white out of the White block and put it on <code>WALL BTN WHT</code>.</li>
+<li><b>Safety eyes:</b> for each eye's cable, the black from the Black hole goes on <code>SENSOR BLK</code>, and the red from the White block goes on <code>SENSOR WHT</code>. Either cable can go on either SENSOR terminal: the two are joined inside the board.</li>
+<li><b>Jumpers:</b> strip 7/16 in (11 mm) for the opener's push-in holes and about 1/4 in (6 mm) for the board's screw terminals. Run <code>BLK</code> to the Black hole, <code>WHT</code> to White and <code>RED</code> to Red. Leave both Green holes empty.</li>
+<li><b>Tug every wire</b> to make sure it's held. Plug in the board's USB power, then plug the opener back in.</li>
+</ol>
+</div>
+<div>
+<h2>Check it before you trust it</h2>
+<ol>
+<li><b>Wall button</b> opens and closes the door. That proves the pass-through.</li>
+<li><b>Board page:</b> open the board's page (for example <code>garage-left-door.local</code>) and log in. The door should show its real position, and Light should switch the opener light.</li>
+<li><b>Safety test:</b> start closing the door and break the beam between the eyes with a box. The door must stop and go back up. Do it once more with the board's USB unplugged.</li>
+</ol>
+<h2 style="margin-top:28px">If something is off</h2>
+<ul>
+<li>Door won't close and the opener light flashes: the opener isn't seeing the eyes. Recheck the black and red on SENSOR and the <code>BLK</code> jumper.</li>
+<li>Wall button does nothing: recheck the striped wire on <code>WALL BTN RED</code> and the <code>RED</code> and <code>WHT</code> jumpers.</li>
+<li>Board page doesn't load: the board isn't powered or isn't on Wi-Fi. The door still works without it.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band facts">
+<div class="wrap grid">
+<div>
+<h3>Works with the board dead</h3>
+<p>Inside the board, <code>WALL BTN RED</code> joins <code>TO OPENER RED</code>, both <code>SENSOR BLK</code> join <code>TO OPENER BLK</code>, and every <code>WHT</code> is one ground. Those are copper traces, so with the board unplugged the wall button and the eyes still reach the opener.</p>
+</div>
+<div>
+<h3>Measured on the author's opener</h3>
+<p>12.5 V between red and white on the wall button line, and 6 V on the safety eye wires. The board's parts are rated well above both.</p>
+</div>
+<div>
+<h3>Power</h3>
+<p>USB ground and the opener's White are the same ground, as on the official ratgdo32. Give the board its own plug-in USB supply.</p>
+</div>
+</div>
+</section>
+
+</body>
+</html>

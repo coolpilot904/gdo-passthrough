@@ -1,0 +1,152 @@
+# Standalone ESPHome configuration for the Garage RATGDO32 dev-board carrier v2.2 (30-pin ESP32 DevKit V1 plugged into the carrier)
+# Serves a local HTTP REST API (web_server) that any machine on your network can call (no Home Assistant required)
+# Copy secrets.yaml.example to secrets.yaml and fill it in before flashing.
+# Pin-compatible with official ratgdo v32board.yaml (TX=GPIO17, RX=GPIO21, OBS=GPIO4, LED=GPIO2)
+
+substitutions:
+  door_name: "garage-door-1"
+  friendly_name: "Garage Door 1"
+
+esphome:
+  name: ${door_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/ratgdo/esphome-ratgdo
+      ref: "0887de81af479f1022580ea41e3247b1bc2267d7"  # full id: git cannot fetch a short one
+    refresh: 0s
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Fallback hotspot (only comes up when the home Wi-Fi is unreachable).
+  # It MUST have a password: without one, anyone in range could join it and open the door.
+  # Note: captive_portal is intentionally omitted so unauthenticated browser OTA is disabled.
+  ap:
+    ssid: "${door_name}-fallback"
+    password: !secret fallback_ap_password
+
+# Paths use each entity's name exactly as written below ("Door", "Light", "Obstruction");
+# the old lowercase form still works but ESPHome marks it deprecated.
+# Built-in local HTTP REST API + Web UI (firmware/garage_client.py is a pure-stdlib Python client for it):
+#   GET  http://<door-ip>/cover/Door                 -> JSON door state
+#   POST http://<door-ip>/cover/Door/open            -> open door
+#   POST http://<door-ip>/cover/Door/close           -> close door
+#   POST http://<door-ip>/cover/Door/stop            -> stop door
+#   GET  http://<door-ip>/binary_sensor/Obstruction  -> JSON safety sensor state
+#   POST http://<door-ip>/light/Light/toggle         -> toggle opener light
+# Every request needs the username/password below (HTTP Basic auth).
+web_server:
+  port: 80
+  local: true
+  version: 3
+  auth:
+    # Spelled out: ESPHome 2027.1 changes the default to digest, and garage_client.py sends basic.
+    type: basic
+    username: !secret web_username
+    password: !secret web_password
+
+# Wireless firmware updates need a password; browser upload is off (use `esphome run`).
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+logger:
+
+safe_mode:
+
+ratgdo:
+  id: gdo
+  input_gdo_pin: GPIO21
+  output_gdo_pin: GPIO17
+  input_obst_pin: GPIO4
+  # Q3 inverts the sensor line, the same as the official ratgdo32 board, so the pin
+  # reads HIGH while the sensors sleep. false is already the ESP32 default; it is
+  # spelled out because boards that use a plain resistor divider need true here.
+  obst_sleep_low: false
+  protocol: secplusv2
+
+cover:
+  - platform: ratgdo
+    id: door
+    ratgdo_id: gdo
+    name: "Door"
+    device_class: garage
+
+light:
+  - platform: ratgdo
+    id: opener_light
+    ratgdo_id: gdo
+    name: "Light"
+
+binary_sensor:
+  - platform: ratgdo
+    ratgdo_id: gdo
+    type: obstruction
+    name: "Obstruction"
+    device_class: problem
+  - platform: ratgdo
+    ratgdo_id: gdo
+    type: motion
+    name: "Motion"
+    device_class: motion
+  - platform: ratgdo
+    ratgdo_id: gdo
+    type: motor
+    name: "Motor"
+    device_class: running
+  - platform: ratgdo
+    ratgdo_id: gdo
+    type: button
+    name: "Wall Button"
+
+switch:
+  - platform: ratgdo
+    ratgdo_id: gdo
+    type: led
+    pin:
+      number: GPIO2
+      ignore_strapping_warning: true
+    name: "Status LED"
+
+sensor:
+  - platform: ratgdo
+    ratgdo_id: gdo
+    type: openings
+    name: "Openings"
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+
+button:
+  - platform: restart
+    name: "Restart"
+  - platform: template
+    name: "Query Status"
+    on_press:
+      - lambda: |-
+          id(gdo).query_status();
+  # Same recovery tools the official ratgdo32 config ships with: re-sync with the
+  # opener, and bump the rolling code if the opener starts ignoring commands.
+  - platform: template
+    name: "Sync"
+    on_press:
+      - lambda: |-
+          id(gdo).sync();
+
+number:
+  - platform: ratgdo
+    ratgdo_id: gdo
+    type: rolling_code_counter
+    entity_category: config
+    name: "Rolling code counter"
+    mode: box
+    unit_of_measurement: "codes"
